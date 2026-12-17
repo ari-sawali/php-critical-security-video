@@ -90,18 +90,18 @@ const Scene1:React.FC=()=>{
   const breathe=1+Math.sin(frame*0.06)*0.015;
   return(<AbsoluteFill>
     <Bg frame={frame} seed="a"/>
-    <div style={{position:'absolute',top:230,left:60,right:60,transform:`translateX(${shake}px)`}}>
-      <Kinetic text="PHP" frame={frame} size={300} color={CREAM}/>
+    <div style={{position:'absolute',top:195,left:60,right:60,transform:`translateX(${shake}px)`}}>
+      <Kinetic text="PHP" frame={frame} size={262} color={CREAM}/>
       <div style={{marginTop:6}}><Kinetic text="UPDATE KEAMANAN" frame={frame} delay={8} size={86} color={AMBER}/></div>
-      <div style={{display:'flex',justifyContent:'center',marginTop:54}}>
+      <div style={{display:'flex',justifyContent:'center',marginTop:42}}>
         <div style={{border:`10px solid ${RED}`,borderRadius:22,padding:'18px 64px',fontFamily:'Pop',fontWeight:900,
-          fontSize:128,color:RED,letterSpacing:6,background:'rgba(229,50,45,0.10)',
+          fontSize:112,color:RED,letterSpacing:6,background:'rgba(229,50,45,0.10)',
           transform:`rotate(-7deg) scale(${(2.4-1.4*slam)*breathe})`,opacity:slam}}>
           KRITIS
         </div>
       </div>
-      <div style={{marginTop:70,opacity:lin(frame,fr(3.4),fr(4.0))}}>
-        <Kinetic text="VERSI LAMA? UPGRADE SEKARANG" frame={frame} delay={fr(3.4)} size={58} color={CREAM} stagger={2}/>
+      <div style={{marginTop:48,opacity:lin(frame,fr(3.4),fr(4.0))}}>
+        <Kinetic text="VERSI LAMA? UPGRADE!" frame={frame} delay={fr(3.4)} size={60} color={CREAM} stagger={2}/>
       </div>
     </div>
     <Subs start={S[0]} dur={D[0]} lines={[[0,'PHP baru saja merilis update keamanan kritis.'],[0.42,'Kalau server kamu masih jalan di versi lama,'],[0.72,'ini waktunya upgrade, sekarang juga.']]}/>
@@ -120,7 +120,7 @@ const Scene2:React.FC=()=>{
       <div style={{marginTop:8}}><Kinetic text="PENGUMUMAN RESMI PHP.NET" frame={frame} delay={10} size={52} color={AMBER}/></div>
       <div style={{marginTop:90,background:'rgba(255,243,232,0.06)',border:`3px solid ${DRED}`,borderRadius:30,padding:'44px 48px'}}>
         <div style={{fontFamily:'Pop',fontWeight:900,fontSize:46,color:GREY,letterSpacing:3}}>TINGKAT KEPARAHAN TERTINGGI</div>
-        <div style={{display:'flex',gap:16,marginTop:34}}>
+        <div style={{display:'flex',gap:16,marginTop:34,alignItems:'flex-end'}}>
           {[0.25,0.5,0.75,1].map((v,i)=>{
             const on=fill>=v-0.01;
             const p=spr(frame,meterAt+i*10,12,200);
@@ -166,18 +166,18 @@ const Scene4:React.FC=()=>{
   const frame=useCurrentFrame();
   return(<AbsoluteFill>
     <Bg frame={frame} seed="d"/>
-    <div style={{position:'absolute',top:205,left:70,right:70}}>
+    <div style={{position:'absolute',top:185,left:70,right:70}}>
       <Kinetic text="UPGRADE KE VERSI INI" frame={frame} size={76} color={CREAM}/>
-      <div style={{marginTop:56,display:'flex',flexDirection:'column',gap:26}}>
+      <div style={{marginTop:40,display:'flex',flexDirection:'column',gap:18}}>
         {VERSIONS.map((v,i)=>{
           const at=fr(cues.ev.versions[i]-S[3]);
           const p=spr(frame,at,10,200);
           const active=frame>=at&&frame<at+fr(D[3]/5);
           return(<div key={v} style={{display:'flex',alignItems:'center',gap:28,background:active?'rgba(229,50,45,0.22)':'rgba(255,243,232,0.06)',
-            border:`4px solid ${active?RED:DRED}`,borderRadius:24,padding:'20px 40px',
+            border:`4px solid ${active?RED:DRED}`,borderRadius:24,padding:'14px 40px',
             transform:`translateX(${(1-p)*-160}px) scale(${active?1.04:1})`,opacity:0.25+0.75*p}}>
             <div style={{fontFamily:'Pop',fontWeight:900,fontSize:52,color:AMBER}}>PHP</div>
-            <div style={{fontFamily:'Pop',fontWeight:900,fontSize:84,color:CREAM}}>{v}</div>
+            <div style={{fontFamily:'Pop',fontWeight:900,fontSize:68,color:CREAM}}>{v}</div>
             <div style={{marginLeft:'auto',fontFamily:'Pop',fontWeight:900,fontSize:44,color:GREEN,opacity:p}}>✓</div>
           </div>);
         })}
